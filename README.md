@@ -1,61 +1,160 @@
+
 # AI Project Intelligence & Risk Advisor
 
-Infosys Springboard internship project — milestones 1–4. The original Streamlit theme, CSS colors, font and KPI styling are retained. Architecture aligned with the supplied Sowmyarit2002 reference repository (commit `b48b53e5149ecc85d3e976979929d336de0dd155`): Python, Streamlit, Sentence Transformers `all-MiniLM-L6-v2`, ChromaDB, Pandas, PyPDF and python-docx. This is a revised implementation of the user's own project, not a copy of the reference UI.
+**Infosys Springboard Internship Project**
 
-## Installation (Windows PowerShell)
+**Duration:** 07 October 2026 – 27 November 2026
 
-Use 64-bit Python 3.11 in a fresh environment. Extract the ZIP and open `ai_project_advisor` in VS Code.
+## 1. Project Overview
 
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python -m streamlit run app.py
-```
+AI Project Intelligence & Risk Advisor is an AI-powered platform that transforms scattered project documents into actionable project intelligence using Retrieval-Augmented Generation (RAG) and a multi-agent architecture.
 
-Open http://localhost:8501. The first index build downloads the MiniLM model from Hugging Face; subsequent runs use the local model cache. Internet access is required for installation and the initial model download. The default rule-based agents require no API key. If you want optional Gemini/OpenAI LLM-assisted agents, install `python -m pip install -r requirements-llm.txt` and enter your own API key. No automatic lexical fallback is used: a failed embedding or Chroma operation stops indexing.
+The system extracts project scope, identifies risks and blockers, forecasts delivery challenges, generates documentation and calculates overall project health. It also provides a conversational assistant for document-grounded project queries.
 
-## Required application workflow
+## 2. Key Features
 
-1. Upload PDF, DOCX, CSV, TXT (also XLSX/XLS), or click **Load Sample Data**.
-2. For your own files click **Build / Update Knowledge Base**. Sample load already builds the index. Neither action executes agents or calculates health. A status checklist shows that the agents have not run.
-3. Click **Run All Agents**. The pipeline executes in this exact order:
-   - Scope and deliverable extraction (internal result only)
-   - Risk detection and delivery forecasting
-   - Blocker, action item and pending decision identification
-   - Documentation generation (user stories, risk register and action items)
-   - Project health scoring using the completed outputs
-4. Only when all five stages succeed does the app show the scope, health, risks, blockers, generated documentation, conversational assistant and knowledge-base explorer together.
-5. For incremental updates, upload new notes or reports and click Build / Update Knowledge Base. Existing unchanged embeddings are reused, new/changed chunks are embedded, and same-name revised documents replace older versions. A new isolated Chroma collection is built and verified before replacing the previous one. All earlier dashboard results are invalidated. Click Run All Agents again.
-6. If any agent or scoring fails, no scope or health results are displayed. Retry after fixing the error. A failed index build retains the last successfully indexed corpus but invalidates its analysis; retry indexing to include the rejected upload. Clear Project Session starts a new project.
+- Multi-format document ingestion (PDF, DOCX, CSV, TXT and Excel).
+- RAG-powered project knowledge base.
+- Semantic search using Sentence Transformers and ChromaDB.
+- Sequential multi-agent project analysis.
+- Risk detection and delivery forecasting.
+- Blocker and action item identification.
+- Automated project documentation generation.
+- Dimension-wise project health scoring.
+- Grounded conversational assistant.
+- Interactive project insights dashboard.
+- Incremental document uploads.
 
-## Architecture / modules
+## 3. Project Workflow
 
-| Milestone | Implementation |
+1. Upload project documents.
+2. Extract and preprocess document content.
+3. Perform text chunking and embedding generation.
+4. Store embeddings in ChromaDB.
+5. Build the project knowledge base.
+6. Execute Scope and Deliverable Extraction Agent.
+7. Execute Risk Detection and Delivery Forecasting Agent.
+8. Execute Blocker and Action Item Identification Agent.
+9. Execute Documentation Generation Agent.
+10. Calculate the Project Health Score.
+11. Display the final Project Insights Dashboard.
+
+The project scope, health score and analysis results are displayed only after all analysis agents successfully complete their execution.
+
+## 4. Modules Implemented
+
+| Module | Functionality |
 | --- | --- |
-| M1 | `modules/ingestion.py`, `chunking.py`, `embedding.py`, `vector_store.py`, `rag_pipeline.py` |
-| M2 | `scope_agent.py`, `risk_agent.py`, `blocker_agent.py`, `agents.py` (orchestrator) |
-| M3 | `documentation_agent.py`, `health_score.py`, `conversational_agent.py` |
-| M4 | `app.py`, `pipeline.py` (session workflow, incremental index, guarded dashboard and downloads), `tests/` |
+| Document Ingestion | Extracts content from project documents. |
+| RAG Pipeline | Performs chunking, embedding and vector indexing. |
+| Scope Extraction Agent | Extracts objectives, deliverables and milestones. |
+| Risk Detection Agent | Identifies risks and potential delivery delays. |
+| Blocker Identification Agent | Identifies blockers, pending decisions and action items. |
+| Documentation Generation Agent | Generates user stories, risk registers and action items. |
+| Project Health Scoring | Calculates overall and dimension-wise project health. |
+| Conversational Assistant | Answers queries grounded in project documents. |
+| Project Insights Dashboard | Visualizes project intelligence and analysis results. |
 
-The agent pipeline examines the complete extracted project text for coverage; conversational retrieval uses MiniLM vectors and ChromaDB cosine similarity. Agent results are held internally until scoring completes. Chroma collections are session-isolated and ephemeral, so this app intentionally does not restore projects across browser/server restarts. A project can contain multiple artifacts; duplicate content is skipped. No data is sent to an LLM in the default mode. Optional live modes send relevant document content to the selected provider.
+## 5. Technology Stack
 
-## Health scoring and limitations
+- **Programming Language:** Python
+- **User Interface:** Streamlit
+- **AI Architecture:** RAG and Multi-Agent System
+- **Embedding Model:** all-MiniLM-L6-v2
+- **Embedding Framework:** Sentence Transformers
+- **Vector Database:** ChromaDB
+- **Data Processing:** Pandas
+- **Document Processing:** PyPDF, Python-docx, OpenPyXL, xlrd
+- **Optional LLM Integration:** Google Gemini and OpenAI
+- **Testing:** unittest
+- **Version Control:** Git and GitHub
 
-The score is a transparent 100-point heuristic: scope clarity (35), timeline risk (35), and blockers/execution (30). Missing scope evidence prevents a Healthy label. The system identifies candidate risk signals, not statistically validated forecasts. Offline agents use deterministic rules; overlapping or historical reports may produce duplicate or stale signals, so verify against source documents. Generated stories are drafts, and missing owners/dates are labeled instead of invented. Offline conversational answers select relevant source statements; they are not LLM-generated conclusions. Text-based PDFs are supported; scanned PDFs require OCR, which is not included.
+## 6. Project Milestones
 
-## Tests
+### Milestone 1 – Document Ingestion and RAG Pipeline
+**07 October – 20 October 2026**
 
-```powershell
-python -m unittest discover -s tests -v
-```
+- Multi-format document ingestion.
+- Text extraction and chunking.
+- Semantic embedding generation.
+- Vector indexing and knowledge base construction.
 
-Core tests inject deterministic embedding and Chroma-compatible test doubles and cover stage order, atomic publication, failures, scoring, isolation, incremental uploads and ingestion of bundled PDF/DOCX/CSV/TXT. Real Chroma integration and Streamlit UI regression tests run if those dependencies are installed. To enable the actual model integration test as well:
+### Milestone 2 – Multi-Agent Project Analysis
+**21 October – 03 November 2026**
 
-```powershell
-$env:RUN_MINILM_TEST = '1'
-python -m unittest discover -s tests -v
-```
+- Scope and deliverable extraction.
+- Risk detection and delivery forecasting.
+- Blocker and action item identification.
+- Sequential agent execution.
 
-Validation at packaging: core tests passed, while real Chroma, Streamlit browser/UI regression and actual MiniLM model inference were not available in the packaging environment. They must be run locally after dependency installation. No live LLM authentication was verified.
+### Milestone 3 – Project Intelligence and Conversational AI
+**04 November – 17 November 2026**
+
+- Automated documentation generation.
+- User stories and risk registers.
+- Project health scoring.
+- RAG-powered conversational assistant.
+
+### Milestone 4 – Dashboard and Incremental Updates
+**18 November – 27 November 2026**
+
+- Interactive project insights dashboard.
+- Incremental document uploads.
+- Knowledge base updates.
+- System testing and project documentation.
+
+## 7. Project Health Scoring
+
+The project health score is calculated using the outputs of all four analysis agents.
+
+| Dimension | Maximum Score |
+| --- | ---: |
+| Scope Clarity | 35 |
+| Timeline Risk | 35 |
+| Blockers and Execution | 30 |
+| **Overall Health Score** | **100** |
+
+### Health Classification
+
+| Score Range | Classification |
+| --- | --- |
+| 75–100 | Healthy |
+| 50–74 | At Risk |
+| 0–49 | Critical |
+
+The score is a heuristic assessment based on scope clarity, timeline risks, unresolved blockers and available project evidence.
+
+## 8. Project Insights Dashboard
+
+### Health & Scope
+- Overall project health score.
+- Dimension-wise health breakdown.
+- Project objectives, deliverables and milestones.
+
+### Risks & Blockers
+- Identified project risks.
+- Delivery challenges.
+- Unresolved blockers and pending decisions.
+- Action items and responsibilities.
+
+### Generated Documentation
+- User stories.
+- Risk register.
+- Structured action items.
+- Downloadable documentation.
+
+### Grounded Project Assistant
+- Natural language project queries.
+- Document-grounded responses.
+- Relevant source references.
+
+### Knowledge Base
+- Indexed project documents.
+- Semantic search and retrieval.
+- Incremental document updates.
+
+## Developer
+
+**Siddhesh Gupta**
+
+Infosys Springboard 7.0 Internship
