@@ -1,0 +1,25 @@
+test_agent_failure_after_prior_success_hides_old_results (test_core.WorkflowTests.test_agent_failure_after_prior_success_hides_old_results) ... ok
+test_chunk_validation (test_core.WorkflowTests.test_chunk_validation) ... ok
+test_duplicate_skipped (test_core.WorkflowTests.test_duplicate_skipped) ... ok
+test_exact_order_and_atomic_visibility (test_core.WorkflowTests.test_exact_order_and_atomic_visibility) ... ok
+test_failed_index_preserves_prior_corpus_but_hides_results (test_core.WorkflowTests.test_failed_index_preserves_prior_corpus_but_hides_results) ... ok
+test_four_mocked_live_calls (test_core.WorkflowTests.test_four_mocked_live_calls) ... ok
+test_incremental_new_document_invalidates_results_and_reuses_vectors (test_core.WorkflowTests.test_incremental_new_document_invalidates_results_and_reuses_vectors) ... ok
+test_ingestion_four_formats (test_core.WorkflowTests.test_ingestion_four_formats) ... ok
+test_retrieval_and_grounded_answer (test_core.WorkflowTests.test_retrieval_and_grounded_answer) ... ok
+test_revision_replaces_stale_chunks (test_core.WorkflowTests.test_revision_replaces_stale_chunks) ... ok
+test_run_requires_index (test_core.WorkflowTests.test_run_requires_index) ... ok
+test_sample_pipeline (test_core.WorkflowTests.test_sample_pipeline) ... ok
+test_scoring_cannot_run_with_incomplete_agent_results (test_core.WorkflowTests.test_scoring_cannot_run_with_incomplete_agent_results) ... ok
+test_scoring_failure_also_hides_scope (test_core.WorkflowTests.test_scoring_failure_also_hides_scope) ... ok
+test_session_isolation (test_core.WorkflowTests.test_session_isolation) ... ok
+test_unresolved_is_not_resolved (test_core.WorkflowTests.test_unresolved_is_not_resolved) ... ok
+test_upload_does_not_run_or_publish_agents (test_core.WorkflowTests.test_upload_does_not_run_or_publish_agents) ... ok
+test_real_chroma_with_deterministic_vectors (test_integration.ChromaIntegration.test_real_chroma_with_deterministic_vectors) ... skipped 'ChromaDB is not installed'
+test_minilm_chroma_and_agents (test_integration.FullIntegration.test_minilm_chroma_and_agents) ... skipped 'Set RUN_MINILM_TEST=1 after installing dependencies to test actual model download/inference'
+test_dashboard_only_after_explicit_run (test_ui.DashboardUITest.test_dashboard_only_after_explicit_run) ... skipped 'Streamlit is not installed'
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.055s
+
+OK (skipped=3)
